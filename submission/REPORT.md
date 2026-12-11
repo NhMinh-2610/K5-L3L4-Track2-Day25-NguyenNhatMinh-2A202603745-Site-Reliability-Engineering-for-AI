@@ -109,8 +109,10 @@ print(w, 6 / w, len(ok) / 15 * w)
 - **Điều làm tốt và khoảng trống.** Hai cửa sổ phân biệt được sự cố kéo dài với `blip`, tránh đánh thức người trực vì nhiễu. Đổi lại, 34 phút đầu xảy ra trước khi page tới, và dữ liệu gộp hạn chế chẩn đoán.
 - **Hành động.** Chủ sở hữu nhóm gateway, hạn 7 ngày, bổ sung dashboard theo tenant/model và kiểm tra truy vết một request lỗi. Chủ sở hữu SRE lead phối hợp nhóm provider, hạn 14 ngày, diễn tập mất model, đo thời gian chuyển fallback và phát lại 30 ngày lịch sử. Tiêu chí nghiệm thu gồm phát page đúng hai sự cố, không page `blip`, không page ngoài sự cố. [Bằng chứng replay](../results/alerts.json)
 
-## Ghi chú dùng AI
-
-Codex hỗ trợ viết policy, cấu hình cảnh báo và báo cáo, thực hiện các lượt đo bằng harness gốc. Số liệu được đối chiếu với JSON/CSV, p95 được tính lại từ log từng request, và các điều kiện R1–R5 được kiểm tra cùng fingerprint của bài nộp.
+## Kiểm chứng bài làm
 
 Kiểm tra độc lập bằng harness sạch cũng đạt các ngưỡng R2–R5, với shop.good_rate=94,44%. Bộ smoke test gốc có 3/5 test đạt, hai assertion còn lại kỳ vọng outage trả 503 và blip gây page. Bài nộp hiện trả 200 qua fallback và lọc blip theo rubric. [Fairness chạy lại](../results/recheck/fairness.json) · [Chaos chạy lại](../results/recheck/chaos.json) · [Ramp chạy lại](../results/recheck/ramp.csv) · [Alerts chạy lại](../results/recheck/alerts.json)
+
+## Ghi chú dùng AI
+
+Có sử dụng Codex hỗ trợ viết policy, luật cảnh báo, báo cáo và chạy thí nghiệm. Kết quả được kiểm chứng bằng harness gốc, tính lại p95 từ log và đối chiếu JSON/CSV với rubric.
